@@ -1,0 +1,56 @@
+/* Estilos básicos para Gestor de Notas */
+:root{
+  /* Paleta 2000s: rosa y marrón */
+  --bg:#ffdfe9; /* rosa pálido ligeramente más oscuro */
+  --card:#fff6f8; /* tarjeta ligeramente rosada */
+  --accent:#d87fa0; /* rosa principal */
+  --accent-2:#a65b4a; /* marrón secundario */
+  --muted:#6b4f46; /* texto marrón suave */
+  --danger:#c14b4b;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+.app-header{background-color:var(--accent-2); color:#fff; display:flex; align-items:center; justify-content:center; padding:1.75rem 1rem; box-shadow:0 6px 18px rgba(166,91,74,0.12); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'><g fill='%23ffdfe9'><path d='M12 2l2.2 4.5L19 9l-4.2 1.2L12 14l-2.8-3.8L5 9l4.8-2.5L12 2z'/></g></svg>"); background-repeat:repeat; background-size:40px 40px}
+.app-header h1{margin:0; font-size:3.5rem; font-weight:700; letter-spacing:0.6px; text-shadow:0 2px 0 rgba(0,0,0,0.06)}
+@media(min-width:900px){
+  .app-header h1{font-size:4.5rem}
+}
+.container{max-width:1100px; margin:1.25rem auto; display:grid; grid-template-columns:1.4fr 360px; gap:1rem; padding:0 1rem}
+.note-editor{background:linear-gradient(180deg,#fff6f8, #fff1f4); padding:1.25rem; border-radius:var(--radius); box-shadow:0 6px 18px rgba(166,91,74,0.06); border:1px solid rgba(166,91,74,0.06)}
+.note-editor input, .note-editor textarea{width:100%; padding:0.8rem; border:1px solid #e5e7eb; border-radius:10px; margin-bottom:0.6rem; font-size:1.05rem}
+.note-editor textarea{min-height:170px; resize:vertical}
+#note-song{background:transparent; border:1px dashed rgba(166,91,74,0.12)}
+.editor-actions{display:flex; gap:0.5rem}
+.btn{background:linear-gradient(180deg,var(--accent),#ffb6d5); border:1px solid rgba(166,91,74,0.12); padding:0.6rem 0.9rem; border-radius:12px; cursor:pointer; font-size:0.98rem; color:#3b1f1a; box-shadow:0 4px 10px rgba(216,127,160,0.18); transition:transform .12s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(180deg,var(--accent-2),#b45f4c); color:#fff; border-color:transparent}
+.btn.primary{background:var(--accent); color:#fff; border-color:transparent}
+.note-list{background:linear-gradient(180deg,#fff6f8,#fff3f6); padding:1rem; border-radius:var(--radius); box-shadow:0 6px 18px rgba(166,91,74,0.04)}
+.list-head{display:flex; gap:0.5rem; margin-bottom:0.75rem}
+.list-head input, .list-head select{flex:1; padding:0.5rem; border-radius:8px; border:1px solid #e5e7eb}
+.notes{list-style:none; padding:0; margin:0; display:grid; gap:0.5rem}
+.note-item{padding:0.9rem; border-radius:10px; border:1px solid rgba(166,91,74,0.06); display:flex; flex-direction:column; overflow:hidden}
+.note-meta{display:flex; justify-content:space-between; align-items:center}
+.note-title{font-size:1.1rem; font-weight:700; color:var(--accent-2)}
+.note-date{font-size:0.8rem; color:var(--muted)}
+.note-excerpt{margin:0.6rem 0; color:var(--muted); font-size:1rem; white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere}
+.note-excerpt a{color:var(--accent); text-decoration:underline}
+.note-actions{display:flex; gap:0.5rem; align-self:flex-end}
+.btn.delete{border-color:var(--danger); color:var(--danger)}
+.note-song{font-style:italic; color:var(--accent); margin:0.25rem 0; font-size:0.98rem}
+@media(max-width:900px){.container{grid-template-columns:1fr;}.note-list{order:-1}}
+
+/* Tipografía retro opcional */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;500;700&display=swap');
+body{font-family:Roboto, Arial, sans-serif}
+.app-header h1{font-family:'Press Start 2P', cursive}
+/* Enlace para abrir la app */
+.open-link{margin-left:1rem; background:linear-gradient(180deg,var(--accent),#ffb6d5); color:#3b1f1a; padding:0.6rem 0.9rem; border-radius:10px; text-decoration:none; font-weight:700; box-shadow:0 4px 10px rgba(216,127,160,0.18)}
+.open-link:hover{transform:translateY(-2px)}
+
+/* Fondo rosa claro con puntos marrones */
+body{
+  background-color:var(--bg);
+  background-image: radial-gradient(circle at 10px 10px, rgba(166,91,74,0.28) 2px, transparent 3px), radial-gradient(circle at 30px 30px, rgba(166,91,74,0.22) 2px, transparent 3px);
+  background-size:40px 40px;
+}
